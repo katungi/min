@@ -31,12 +31,44 @@ body.sidebar-hidden #content-container {
   margin-left: 0;
 }
 
+#sidebar-add-tab-container {
+  padding: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+}
+
+.dark-mode #sidebar-add-tab-container {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+#sidebar #add-tab-button {
+  width: 100%;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+  margin-top: 30px;
+}
+
+#sidebar #add-tab-button:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode #sidebar #add-tab-button {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode #sidebar #add-tab-button:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
 #sidebar #tabs {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
   overflow-y: auto;
-  padding-top: 10px;
+  overflow-x: hidden;
 }
 
 #sidebar #tabs-inner {
@@ -45,25 +77,71 @@ body.sidebar-hidden #content-container {
   width: 100%;
 }
 
-#sidebar .tab-item {
-  flex: 0 0 40px;
-  min-width: 0;
-  line-height: 40px;
-  height: 40px;
-}
-
-#sidebar .tab-item.active {
-  min-width: 0;
-}
-
-#sidebar .navbar-right-actions {
-  margin-top: auto;
-  padding: 10px;
+.sidebar-tab-item {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  min-height: 48px;
 }
 
-#sidebar #add-tab-button {
-  width: 100%;
-  padding: 10px;
+.dark-mode .sidebar-tab-item {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-tab-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .sidebar-tab-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-tab-item.active {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.dark-mode .sidebar-tab-item.active {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-tab-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.sidebar-tab-icon i {
+  font-size: 18px;
+  opacity: 0.6;
+}
+
+.dark-mode .sidebar-tab-icon i {
+  opacity: 0.7;
+}
+
+.sidebar-tab-favicon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.sidebar-tab-title {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.sidebar-tab-item.active .sidebar-tab-title {
+  font-weight: 500;
 }

@@ -32,15 +32,31 @@ options
   options.enterEditMode - whether to enter editing mode when the tab is created. Defaults to true.
   options.openInBackground - whether to open the tab without switching to it. Defaults to false.
 */
-function addTab (tabId = tabs.add(), options = {}) {
+function addTab (tabId, options = {}) {
+  // Ensure we have a selected task and tabs are initialized
+  if (!tasks.getSelected()) {
+    tasks.setSelected(tasks.add())
+  }
+  
+  // Ensure tabs is set for the current task
+  if (!tabs) {
+    window.tabs = tasks.getSelected().tabs
+  }
+  
+  // Create a new tab if one wasn't provided
+  if (!tabId) {
+    tabId = tabs.add()
+  }
+  
   /*
   adding a new tab should destroy the current one if either:
   * The current tab is an empty, non-private tab, and the new tab is private
   * The current tab is empty, and the new tab has a URL
   */
 
-  if (!options.openInBackground && !tabs.get(tabs.getSelected()).url && ((!tabs.get(tabs.getSelected()).private && tabs.get(tabId).private) || tabs.get(tabId).url)) {
-    destroyTab(tabs.getSelected())
+  var selectedTabId = tabs.getSelected()
+  if (!options.openInBackground && selectedTabId && !tabs.get(selectedTabId).url && ((!tabs.get(selectedTabId).private && tabs.get(tabId).private) || tabs.get(tabId).url)) {
+    destroyTab(selectedTabId)
   }
 
   tabBar.addTab(tabId)
@@ -58,14 +74,24 @@ function addTab (tabId = tabs.add(), options = {}) {
   }
 }
 
-function moveTabLeft (tabId = tabs.getSelected()) {
-  tabs.moveBy(tabId, -1)
-  tabBar.updateAll()
+function moveTabLeft (tabId) {
+  if (!tabId) {
+    tabId = tabs.getSelected()
+  }
+  if (tabId) {
+    tabs.moveBy(tabId, -1)
+    tabBar.updateAll()
+  }
 }
 
-function moveTabRight (tabId = tabs.getSelected()) {
-  tabs.moveBy(tabId, 1)
-  tabBar.updateAll()
+function moveTabRight (tabId) {
+  if (!tabId) {
+    tabId = tabs.getSelected()
+  }
+  if (tabId) {
+    tabs.moveBy(tabId, 1)
+    tabBar.updateAll()
+  }
 }
 
 /* destroys a task object and the associated webviews */

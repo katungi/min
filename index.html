@@ -111,22 +111,23 @@
     </button>
 
     <div id="sidebar">
-      <div id="pinned-tabs">
+      <div id="pinned-tabs" hidden>
         <div id="pinned-tabs-inner" role="tablist" class="has-thin-scrollbar"></div>
         <button id="add-pinned-tab-button" class="navbar-action-button i carbon:add"></button>
         <button id="remove-pinned-tab-button" class="navbar-action-button i carbon:close"></button>
         <div id="pinned-tabs-content"></div>
       </div>
-      <div id="tabs">
-        <div id="tabs-inner" role="tablist" class="has-thin-scrollbar"></div>
-      </div>
-      <div class="navbar-right-actions">
+      <div id="sidebar-add-tab-container">
         <button
           id="add-tab-button"
           class="navbar-action-button i carbon:add"
           data-label="newTabAction"
           tabindex="-1"
-        ></button>
+        >
+      </button>
+      </div>
+      <div id="tabs">
+        <div id="tabs-inner" role="tablist" class="has-thin-scrollbar"></div>
       </div>
     </div>
 
