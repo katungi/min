@@ -61,6 +61,10 @@ h3 {
 h1 + h2 {
   margin-top: -1em;
 }
+#content-container {
+  display: block;
+}
+
 .centered {
   position: absolute;
   top: 50%;

@@ -2,7 +2,7 @@
   display: flex;
   height: calc(36px + var(--control-space-top));
   transition: 0.2s background-color;
-  width: 100%;
+  width: calc(100% - 200px);
   -webkit-user-select: none;
   position: relative;
   outline: none;
@@ -12,6 +12,13 @@
   padding-right: var(--control-space-right);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  left: 200px;
+  transition: width 0.3s ease-in-out, left 0.3s ease-in-out;
+}
+
+body.sidebar-hidden #navbar {
+  left: 0;
+  width: 100%;
 }
 
 /* when the tab-group is white, we need a line to separate it from the webviews */
@@ -83,8 +90,6 @@ body.linux #menu-button {
 /* tab layout */
 
 #navbar #tabs {
-  display: flex;
-  flex: 1;
   position: relative;
   overflow: hidden;
 }
@@ -103,8 +108,6 @@ body.linux #menu-button {
   flex: 1;
   min-width: 125px;
   transition: 0.2s transform;
-  line-height: 36px;
-  height: 36px;
   overflow: hidden;
   word-break: break-all;
   position: relative;

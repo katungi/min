@@ -1,8 +1,7 @@
 #searchbar {
   z-index: 3;
-  position: fixed;
-  top: calc(var(--control-space-top) + 36px);
-  left: 0;
+  position: sticky;
+  top: 0;
   width: 100%;
   background: rgba(255, 255, 255, 0.85);
   color: #000;
@@ -13,6 +12,12 @@
   overflow-y: auto;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  transition: width 0.3s ease-in-out, left 0.3s ease-in-out;
+}
+
+body.sidebar-hidden #searchbar {
+  left: 0;
+  width: 100%;
 }
 
 body:not(.is-ntp) #searchbar,

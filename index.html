@@ -7,6 +7,8 @@
     <title>Min</title>
 
     <link rel="stylesheet" href="dist/bundle.css" />
+    <link rel="stylesheet" href="css/sidebar.css" />
+    <link rel="stylesheet" href="css/pinnedTabs.css" />
     <link rel="stylesheet" href="ext/icons/iconfont.css" />
   </head>
 
@@ -108,32 +110,11 @@
       </svg>
     </button>
 
-    <div
-      id="navbar"
-      class="theme-background-color theme-text-color windowDragHandle"
-      tabindex="-1"
-    >
-    <div id="mac-window-drag-area"></div>
-      <button
-        id="menu-button"
-        class="navbar-action-button i carbon:overflow-menu-vertical"
-        data-label="openMenu"
-        tabindex="-1"
-      ></button>
-      <div id="toolbar-navigation-buttons" hidden>
-          <button
-          id="back-button"
-          class="navbar-action-button i carbon:chevron-left"
-          data-label="goBack"
-          tabindex="-1"
-        ></button>
-        <button
-        id="forward-button"
-        class="navbar-action-button i carbon:chevron-right"
-        data-label="goForward"
-        tabindex="-1"
-      ></button>
+    <div id="sidebar">
+      <div id="searchbar" class="theme-background-color theme-text-color">
+        <div class="top-answer-area"></div>
       </div>
+      <div id="pinned-tabs"></div>
       <div id="tabs">
         <div id="tab-editor" hidden>
           <input id="tab-editor-input" spellcheck="false" />
@@ -150,62 +131,93 @@
       </div>
     </div>
 
-    <button
-      id="switch-task-button"
-      class="navbar-action-button theme-text-color windowDragHandle i"
-      data-label="viewTasks"
-      tabindex="-1"
-    >
-      <svg
-        version="1.1"
-        viewBox="0.0 0.0 26.0 26.0"
-        fill="none"
-        stroke="none"
-        stroke-linecap="square"
-        stroke-miterlimit="10"
-        xmlns:xlink="http://www.w3.org/1999/xlink"
-        xmlns="http://www.w3.org/2000/svg"
+    <div id="content-container">
+      <div
+        id="navbar"
+        class="theme-background-color theme-text-color windowDragHandle"
+        tabindex="-1"
       >
-        <g clip-path="url(#p.0)">
-          <path
-            fill="currentColor"
-            d="m0 0l32 0l0 4l-32 0z"
-            fill-rule="evenodd"
-          />
-          <path
-            fill="currentColor"
-            d="m0 11l32 0l0 4l-32 0z"
-            fill-rule="evenodd"
-          />
-          <path
-            fill="currentColor"
-            d="m0 22l32 0l0 4l-32 0z"
-            fill-rule="evenodd"
-          />
-        </g>
-      </svg>
-    </button>
-
-    <div id="searchbar" class="theme-background-color theme-text-color">
-      <div class="top-answer-area"></div>
-    </div>
-
-    <div id="overlay"></div>
-
-    <div id="webviews">
-      <div id="leftArrowContainer" class="arrow-indicator">
-        <i id="leftArrow" class="i carbon:chevron-left"></i>
+      <div id="mac-window-drag-area"></div>
+        <button
+          id="sidebar-toggle-button"
+          class="navbar-action-button i carbon:menu"
+          tabindex="-1"
+        ></button>
+        <button
+          id="menu-button"
+          class="navbar-action-button i carbon:overflow-menu-vertical"
+          data-label="openMenu"
+          tabindex="-1"
+        ></button>
+        <div id="toolbar-navigation-buttons" hidden>
+            <button
+            id="back-button"
+            class="navbar-action-button i carbon:chevron-left"
+            data-label="goBack"
+            tabindex="-1"
+          ></button>
+          <button
+          id="forward-button"
+          class="navbar-action-button i carbon:chevron-right"
+          data-label="goForward"
+          tabindex="-1"
+        ></button>
+        </div>
       </div>
-      <div id="rightArrowContainer" class="arrow-indicator">
-        <i id="rightArrow" class="i carbon:chevron-right"></i>
-      </div>
-      <img id="webview-placeholder" hidden aria-hidden="true" />
-      <div id="ntp-content">
-          <img id="ntp-background" hidden>
-          <div id="ntp-background-controls">
-            <button id="ntp-image-remove"><i class="i carbon:trash-can"></i></button>
-            <button id="ntp-image-picker"><i class="i carbon:camera"></i></button>
-          </div>
+
+      <button
+        id="switch-task-button"
+        class="navbar-action-button theme-text-color windowDragHandle i"
+        data-label="viewTasks"
+        tabindex="-1"
+      >
+        <svg
+          version="1.1"
+          viewBox="0.0 0.0 26.0 26.0"
+          fill="none"
+          stroke="none"
+          stroke-linecap="square"
+          stroke-miterlimit="10"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g clip-path="url(#p.0)">
+            <path
+              fill="currentColor"
+              d="m0 0l32 0l0 4l-32 0z"
+              fill-rule="evenodd"
+            />
+            <path
+              fill="currentColor"
+              d="m0 11l32 0l0 4l-32 0z"
+              fill-rule="evenodd"
+            />
+            <path
+              fill="currentColor"
+              d="m0 22l32 0l0 4l-32 0z"
+              fill-rule="evenodd"
+            />
+          </g>
+        </svg>
+      </button>
+
+      <div id="overlay"></div>
+
+      <div id="webviews">
+        <div id="leftArrowContainer" class="arrow-indicator">
+          <i id="leftArrow" class="i carbon:chevron-left"></i>
+        </div>
+        <div id="rightArrowContainer" class="arrow-indicator">
+          <i id="rightArrow" class="i carbon:chevron-right"></i>
+        </div>
+        <img id="webview-placeholder" hidden aria-hidden="true" />
+        <div id="ntp-content">
+            <img id="ntp-background" hidden>
+            <div id="ntp-background-controls">
+              <button id="ntp-image-remove"><i class="i carbon:trash-can"></i></button>
+              <button id="ntp-image-picker"><i class="i carbon:camera"></i></button>
+            </div>
+        </div>
       </div>
     </div>
 
