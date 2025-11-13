@@ -12,6 +12,7 @@ const modules = [
   'css/taskOverlay.css',
   'css/webviews.css',
   'css/newTabPage.css',
+  'css/centralSearch.css',
   'css/searchbar.css',
   'css/listItem.css',
   'css/bookmarkManager.css',
@@ -20,7 +21,8 @@ const modules = [
   'css/passwordManager.css',
   'css/passwordCapture.css',
   'css/passwordViewer.css',
-  'node_modules/dragula/dist/dragula.min.css'
+  'node_modules/dragula/dist/dragula.min.css', 
+  'css/sidebar.css'
 ]
 
 function buildBrowserStyles () {

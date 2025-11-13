@@ -1,0 +1,326 @@
+#central-search-area {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 500px;
+  z-index: 10;
+  background: rgba(50, 50, 50, 0.98);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-radius: 20px;
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.4);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.dark-mode #central-search-area {
+  background: rgba(50, 50, 50, 0.98);
+}
+
+#central-search-area #tab-editor {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: transparent;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+#central-search-area #tab-editor .tab-editor-favicon {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+#central-search-area #tab-editor-input {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 400;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #ffffff;
+  padding: 0;
+  letter-spacing: -0.2px;
+}
+
+#central-search-area #tab-editor-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+#central-search-area #tab-editor-input::-webkit-input-placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+#central-search-area #tab-editor-input::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+#central-search-area #tab-editor .tab-editor-button {
+  opacity: 0.7;
+  font-size: 18px;
+}
+
+#central-search-area #tab-editor .tab-editor-button:hover {
+  opacity: 1;
+}
+
+#central-search-area #searchbar {
+  width: 100%;
+  max-height: 60vh;
+  min-height: 100px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: transparent;
+  scroll-behavior: smooth;
+  color: #ffffff;
+}
+
+.dark-mode #central-search-area #searchbar {
+  color: #ffffff;
+}
+
+#central-search-area #searchbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+#central-search-area #searchbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#central-search-area #searchbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+#central-search-area #searchbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#central-search-area #searchbar .top-answer-area {
+  margin-bottom: 8px;
+}
+
+#central-search-area #searchbar .top-answer-area:empty {
+  display: none;
+}
+
+#central-search-area #searchbar .top-answer-area .searchbar-item {
+  background: rgba(200, 180, 140, 0.9);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+  min-width: 0;
+  transition: background-color 0.1s ease;
+}
+
+#central-search-area #searchbar .top-answer-area .searchbar-item:hover {
+  background: rgba(210, 190, 150, 0.95);
+}
+
+#central-search-area #searchbar .top-answer-area .searchbar-item:focus {
+  background: rgba(220, 200, 160, 1);
+}
+
+/* Top answer icons */
+#central-search-area #searchbar .top-answer-area .searchbar-item > i,
+#central-search-area #searchbar .top-answer-area .searchbar-item .icon-image {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 1;
+  font-size: 20px;
+  margin: 0;
+  color: #1a1a1a;
+}
+
+#central-search-area #searchbar .top-answer-area .searchbar-item .icon-image {
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+/* Top answer text */
+#central-search-area #searchbar .top-answer-area .searchbar-item .title,
+#central-search-area #searchbar .top-answer-area .searchbar-item .secondary-text {
+  order: -1;
+}
+
+#central-search-area #searchbar .top-answer-area .searchbar-item .title {
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 500;
+  padding-left: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#central-search-area #searchbar .top-answer-area .searchbar-item .secondary-text {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 16px;
+  padding-left: 0;
+  flex-shrink: 10;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Style regular searchbar items in central area */
+#central-search-area #searchbar .searchbar-plugin-container {
+  padding: 0;
+}
+
+#central-search-area #searchbar .searchbar-plugin-container .searchbar-item {
+  background: transparent;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #ffffff;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  min-width: 0;
+  transition: background-color 0.1s ease;
+}
+
+#central-search-area #searchbar .searchbar-plugin-container .searchbar-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#central-search-area #searchbar .searchbar-plugin-container .searchbar-item:focus,
+#central-search-area #searchbar .searchbar-plugin-container .searchbar-item.fakefocus {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Icon positioning and styling */
+#central-search-area #searchbar .searchbar-item > i,
+#central-search-area #searchbar .searchbar-item .icon-image {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.8;
+  font-size: 20px;
+  margin: 0;
+  order: -2;
+}
+
+#central-search-area #searchbar .searchbar-item .icon-image {
+  opacity: 1;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+/* Create a wrapper effect for text using flex */
+#central-search-area #searchbar .searchbar-item .title,
+#central-search-area #searchbar .searchbar-item .secondary-text {
+  order: -1;
+}
+
+/* Text content container */
+#central-search-area #searchbar .searchbar-item .title {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#central-search-area #searchbar .searchbar-item .secondary-text {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+  margin: 0;
+  padding-left: 0;
+  opacity: 1;
+  flex-shrink: 10;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#central-search-area #searchbar .searchbar-item .secondary-text::before {
+  content: " — ";
+  white-space: pre;
+}
+
+/* Remove the md-info separators in central search */
+#central-search-area #searchbar .searchbar-item .secondary-text .md-info + .md-info:before {
+  content: " ";
+  padding: 0;
+}
+
+/* Action buttons */
+#central-search-area #searchbar .searchbar-item .action-button {
+  position: relative;
+  right: auto;
+  top: auto;
+  margin-left: auto;
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+#central-search-area #searchbar .searchbar-item:hover .action-button,
+#central-search-area #searchbar .searchbar-item:focus .action-button {
+  opacity: 0.8;
+}
+
+#central-search-area #searchbar .searchbar-item .action-button:hover {
+  opacity: 1;
+}
+
+/* Headings */
+#central-search-area #searchbar .searchbar-heading {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 16px 4px 16px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+#central-search-area #searchbar .searchbar-heading:first-child {
+  margin-top: 0;
+}
+
+/* Description blocks */
+#central-search-area #searchbar .searchbar-item .description-block {
+  display: none;
+}
+
+/* Show central search area when in edit mode */
+body.is-edit-mode #central-search-area {
+  display: flex;
+}
+
+/* Ensure overlay is above webviews but below search area when in edit mode */
+body.is-edit-mode #overlay {
+  z-index: 9;
+}
+

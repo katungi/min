@@ -111,14 +111,13 @@
     </button>
 
     <div id="sidebar">
-      <div id="searchbar" class="theme-background-color theme-text-color">
-        <div class="top-answer-area"></div>
+      <div id="pinned-tabs">
+        <div id="pinned-tabs-inner" role="tablist" class="has-thin-scrollbar"></div>
+        <button id="add-pinned-tab-button" class="navbar-action-button i carbon:add"></button>
+        <button id="remove-pinned-tab-button" class="navbar-action-button i carbon:close"></button>
+        <div id="pinned-tabs-content"></div>
       </div>
-      <div id="pinned-tabs"></div>
       <div id="tabs">
-        <div id="tab-editor" hidden>
-          <input id="tab-editor-input" spellcheck="false" />
-        </div>
         <div id="tabs-inner" role="tablist" class="has-thin-scrollbar"></div>
       </div>
       <div class="navbar-right-actions">
@@ -202,6 +201,15 @@
       </button>
 
       <div id="overlay"></div>
+
+      <div id="central-search-area" hidden>
+        <div id="tab-editor">
+          <input id="tab-editor-input" spellcheck="false" />
+        </div>
+        <div id="searchbar" class="theme-background-color theme-text-color">
+          <div class="top-answer-area"></div>
+        </div>
+      </div>
 
       <div id="webviews">
         <div id="leftArrowContainer" class="arrow-indicator">

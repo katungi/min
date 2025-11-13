@@ -36,7 +36,7 @@ body.sidebar-hidden #content-container {
   flex-direction: column;
   flex-grow: 1;
   overflow-y: auto;
-  padding-top: 60px;
+  padding-top: 10px;
 }
 
 #sidebar #tabs-inner {

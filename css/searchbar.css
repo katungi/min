@@ -1,38 +1,15 @@
 #searchbar {
-  z-index: 3;
-  position: sticky;
-  top: 0;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.85);
   color: #000;
-  padding-left: var(--control-space-left);
-  padding-right: calc(82px + var(--control-space-right));
   -webkit-user-select: none;
-  max-height: calc(100% - 125px);
-  overflow-y: auto;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: width 0.3s ease-in-out, left 0.3s ease-in-out;
 }
 
-body.sidebar-hidden #searchbar {
-  left: 0;
-  width: 100%;
-}
-
-body:not(.is-ntp) #searchbar,
-body.ntp-has-background #searchbar {
-  box-shadow: rgba(0, 0, 0, 0.25) 0px 3px 4px -2px;
-}
-
-/* account for menu button */
-body.windows #searchbar,
-body.linux #searchbar {
-  padding-left: calc(36px + var(--control-space-left));
+.dark-mode #searchbar {
+  color: lightgrey;
 }
 
 .searchbar-plugin-container {
   position: relative;
+  padding: 8px 16px;
 }
 
 .searchbar-heading {

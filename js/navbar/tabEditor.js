@@ -10,6 +10,7 @@ const tabEditor = {
   container: document.getElementById('tab-editor'),
   input: document.getElementById('tab-editor-input'),
   star: null,
+  favicon: null,
   isShown: false,
   show: function (tabId, editingValue, showSearchbar) {
     /* Edit mode is not available in modal mode. */
@@ -17,17 +18,28 @@ const tabEditor = {
       return
     }
 
+    var centralSearchArea = document.getElementById('central-search-area')
+    centralSearchArea.hidden = false
     tabEditor.container.hidden = false
     tabEditor.isShown = true
 
     bookmarkStar.update(tabId, tabEditor.star)
     contentBlockingToggle.update(tabId, tabEditor.contentBlockingToggle)
 
+    // Update favicon
+    var tab = tabs.get(tabId)
+    if (tab.favicon && tab.favicon.url) {
+      tabEditor.favicon.src = tab.favicon.url
+      tabEditor.favicon.hidden = false
+    } else {
+      tabEditor.favicon.hidden = true
+    }
+
     webviews.requestPlaceholder('editMode')
 
     document.body.classList.add('is-edit-mode')
 
-    var currentURL = urlParser.getSourceURL(tabs.get(tabId).url)
+    var currentURL = urlParser.getSourceURL(tab.url)
     if (currentURL === 'min://newtab') {
       currentURL = ''
     }
@@ -49,28 +61,10 @@ const tabEditor = {
         searchbar.showResults('', null)
       }
     }
-
-    /* animation */
-    if (tabs.count() > 1) {
-      requestAnimationFrame(function () {
-        var item = document.querySelector(`.tab-item[data-tab="${tabId}"]`)
-        var originCoordinates = item.getBoundingClientRect()
-
-        var finalCoordinates = document.querySelector('#tabs').getBoundingClientRect()
-
-        var translateX = Math.min(Math.round(originCoordinates.x - finalCoordinates.x) * 0.45, window.innerWidth)
-
-        tabEditor.container.style.opacity = 0
-        tabEditor.container.style.transform = `translateX(${translateX}px)`
-        requestAnimationFrame(function () {
-          tabEditor.container.style.transition = '0.135s all'
-          tabEditor.container.style.opacity = 1
-          tabEditor.container.style.transform = ''
-        })
-      })
-    }
   },
   hide: function () {
+    var centralSearchArea = document.getElementById('central-search-area')
+    centralSearchArea.hidden = true
     tabEditor.container.hidden = true
     tabEditor.container.removeAttribute('style')
     tabEditor.isShown = false
@@ -84,6 +78,12 @@ const tabEditor = {
   },
   initialize: function () {
     tabEditor.input.setAttribute('placeholder', l('searchbarPlaceholder'))
+
+    // Create and add favicon element
+    tabEditor.favicon = document.createElement('img')
+    tabEditor.favicon.className = 'tab-editor-favicon'
+    tabEditor.favicon.hidden = true
+    tabEditor.container.insertBefore(tabEditor.favicon, tabEditor.input)
 
     tabEditor.star = bookmarkStar.create()
     tabEditor.container.appendChild(tabEditor.star)
