@@ -53,6 +53,11 @@ const tabBar = {
     tabEl.appendChild(tabAudio.getButton(data.id))
     tabEl.appendChild(progressBar.create())
 
+    // favicon
+    var faviconContainer = document.createElement('span')
+    faviconContainer.className = 'tab-favicon-container'
+    tabEl.appendChild(faviconContainer)
+
     // icons
 
     var iconArea = document.createElement('span')
@@ -174,6 +179,27 @@ const tabBar = {
       tabEl.classList.remove('has-url')
     }
 
+    // update favicon
+    var faviconContainer = tabEl.querySelector('.tab-favicon-container')
+    if (faviconContainer) {
+      empty(faviconContainer)
+
+      if (tabData.private) {
+        var privateIcon = document.createElement('i')
+        privateIcon.className = 'tab-favicon-icon i carbon:view-off'
+        faviconContainer.appendChild(privateIcon)
+      } else if (tabData.favicon && tabData.favicon.url) {
+        var faviconImg = document.createElement('img')
+        faviconImg.className = 'tab-favicon-img'
+        faviconImg.src = tabData.favicon.url
+        faviconContainer.appendChild(faviconImg)
+      } else {
+        var defaultIcon = document.createElement('i')
+        defaultIcon.className = 'tab-favicon-icon i carbon:document'
+        faviconContainer.appendChild(defaultIcon)
+      }
+    }
+
     // update tab audio icon
     var audioButton = tabEl.querySelector('.tab-audio-button')
     tabAudio.updateButton(tabId, audioButton)
@@ -239,8 +265,8 @@ const tabBar = {
   },
   initializeTabDragging: function () {
     tabBar.dragulaInstance = dragula([document.getElementById('tabs-inner')], {
-      direction: 'horizontal',
-      slideFactorX: 25
+      direction: 'vertical',
+      slideFactorY: 25
     })
 
     tabBar.dragulaInstance.on('drop', function (el, target, source, sibling) {

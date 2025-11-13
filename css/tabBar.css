@@ -86,7 +86,18 @@ body.linux #menu-button {
   position: relative;
   overflow: hidden;
 }
-#tabs #tabs-inner {
+
+/* Sidebar tabs (vertical layout) */
+#sidebar #tabs-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Legacy horizontal layout (if tabs ever moved back to navbar) */
+#navbar #tabs-inner {
   display: flex;
   flex: 1;
   overflow-x: auto;
@@ -97,7 +108,27 @@ body.linux #menu-button {
   overflow-x: hidden;
 }
 
-.tab-item {
+/* Compact pill styling for sidebar tabs */
+#sidebar .tab-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-radius: 10px;
+  min-height: 34px;
+  width: 100%;
+  flex: 0 0 auto;
+  gap: 8px;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.dark-mode #sidebar .tab-item {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Legacy horizontal tab styling (for navbar, if ever used) */
+#navbar .tab-item {
   flex: 1;
   min-width: 125px;
   transition: 0.2s transform;
@@ -110,7 +141,7 @@ body.linux #menu-button {
   padding-left: 0.5rem;
   padding-right: 0.5rem;
 }
-.tab-item.active {
+#navbar .tab-item.active {
   min-width: 168px;
 }
 .tab-item.gu-mirror {
@@ -157,26 +188,84 @@ body.linux #menu-button {
   background: rgba(182, 182, 182, 0.5);
 }
 
-.tab-item:not(.active):hover {
+/* Sidebar tab hover states */
+#sidebar .tab-item:not(.active):hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+.dark-mode #sidebar .tab-item:not(.active):hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Legacy navbar tab hover states */
+#navbar .tab-item:not(.active):hover {
   background-color: rgba(0, 0, 0, 0.03);
 }
-.dark-theme .tab-item:not(.active):hover {
+.dark-theme #navbar .tab-item:not(.active):hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
-.dark-theme.theme-background-low-contrast .tab-item:not(.active):hover {
+.dark-theme.theme-background-low-contrast #navbar .tab-item:not(.active):hover {
   background-color: rgba(255, 255, 255, 0.15);
 }
 
 /* icons */
 
-.tab-item .tab-icon-area {
+/* Sidebar icon area (compact, right-aligned close) */
+#sidebar .tab-item .tab-icon-area {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  order: 2;
+  margin-left: auto;
+}
+
+/* Sidebar favicon styling */
+#sidebar .tab-item .tab-favicon-container {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  order: -1;
+}
+
+#sidebar .tab-item .tab-favicon-img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+#sidebar .tab-item .tab-favicon-icon {
+  font-size: 16px;
+  opacity: 0.6;
+}
+
+.dark-mode #sidebar .tab-item .tab-favicon-icon {
+  opacity: 0.7;
+}
+
+/* Sidebar hides extra features, keeps only close button and favicon */
+#sidebar .tab-item .reader-button,
+#sidebar .tab-item .tab-audio-button,
+#sidebar .tab-item .progress-bar,
+#sidebar .tab-item .icon-tab-is-private {
+  display: none;
+}
+
+/* Hide favicon in navbar (legacy) */
+#navbar .tab-item .tab-favicon-container {
+  display: none;
+}
+
+/* Legacy navbar icon area */
+#navbar .tab-item .tab-icon-area {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   order: 1;
 }
 body:not(.touch)
-  .tab-item:not(:hover)
+  #navbar .tab-item:not(:hover)
   .tab-icon-area:has(.tab-close-button:only-child) {
   margin-left: -0.5rem;
 }
@@ -205,17 +294,28 @@ body:not(.touch)
 .dark-theme .tab-item .tab-icon:hover:after {
   background: rgba(255, 255, 255, 0.15);
 }
-.tab-item.active:not(:only-child) {
+/* Sidebar active tab with shadow */
+#sidebar .tab-item.active {
+  background-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+.dark-mode #sidebar .tab-item.active {
+  background-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Legacy navbar active tab */
+#navbar .tab-item.active:not(:only-child) {
   background: rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-.dark-theme .tab-item.active:not(:only-child) {
+.dark-theme #navbar .tab-item.active:not(:only-child) {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-.dark-theme.theme-background-low-contrast .tab-item.active:not(:only-child) {
+.dark-theme.theme-background-low-contrast #navbar .tab-item.active:not(:only-child) {
   background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -242,7 +342,29 @@ body:not(.touch)
 .tab-item:not(.active) .icon-tab-not-secure {
   display: none;
 }
-.tab-item .title-container {
+
+/* Sidebar title styling (simple single-line) */
+#sidebar .tab-item .title-container {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+#sidebar .tab-item .title {
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#sidebar .tab-item.active .title {
+  font-weight: 500;
+}
+#sidebar .tab-item .url-element {
+  display: none;
+}
+
+/* Legacy navbar title styling (with URL reveal) */
+#navbar .tab-item .title-container {
   display: inline-block;
   position: relative;
   padding-left: 0.25rem;
@@ -250,10 +372,10 @@ body:not(.touch)
   flex: 1;
   overflow: hidden;
 }
-.compact-tabs .tab-item .title {
+.compact-tabs #navbar .tab-item .title {
   font-size: 14px;
 }
-.tab-item .title {
+#navbar .tab-item .title {
   display: block;
   position: absolute;
   top: 0;

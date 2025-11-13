@@ -10,7 +10,9 @@
   z-index: 4;
   display: flex;
   flex-direction: column;
-  padding-top: var(--control-space-top);
+  padding: var(--control-space-top) 12px 16px;
+  box-sizing: border-box;
+  gap: 12px;
   transition: transform 0.3s ease-in-out;
 }
 
@@ -31,117 +33,42 @@ body.sidebar-hidden #content-container {
   margin-left: 0;
 }
 
-#sidebar-add-tab-container {
-  padding: 10px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  display: flex;
-  justify-content: center;
-}
-
-.dark-mode #sidebar-add-tab-container {
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
-#sidebar #add-tab-button {
-  width: 100%;
-  padding: 10px;
-  background-color: rgba(0, 0, 0, 0.05);
-  border-radius: 6px;
-  transition: background-color 0.2s ease;
-  margin-top: 30px;
-}
-
-#sidebar #add-tab-button:hover {
-  background-color: rgba(0, 0, 0, 0.1);
-}
-
-.dark-mode #sidebar #add-tab-button {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.dark-mode #sidebar #add-tab-button:hover {
-  background-color: rgba(255, 255, 255, 0.14);
-}
-
 #sidebar #tabs {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
   overflow-y: auto;
   overflow-x: hidden;
+  margin-top: 48px;
 }
 
-#sidebar #tabs-inner {
+#sidebar-add-tab-container {
+  padding: 8px 0 0;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#sidebar #add-tab-button {
   width: 100%;
-}
-
-.sidebar-tab-item {
-  display: flex;
-  align-items: center;
-  padding: 10px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  min-height: 48px;
-}
-
-.dark-mode .sidebar-tab-item {
-  border-bottom-color: rgba(255, 255, 255, 0.05);
-}
-
-.sidebar-tab-item:hover {
+  padding: 8px 12px;
   background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  color: rgba(0, 0, 0, 0.7);
 }
 
-.dark-mode .sidebar-tab-item:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.sidebar-tab-item.active {
+#sidebar #add-tab-button:hover {
   background-color: rgba(0, 0, 0, 0.08);
 }
 
-.dark-mode .sidebar-tab-item.active {
+.dark-mode #sidebar #add-tab-button {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dark-mode #sidebar #add-tab-button:hover {
   background-color: rgba(255, 255, 255, 0.14);
 }
 
-.sidebar-tab-icon {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 12px;
-}
-
-.sidebar-tab-icon i {
-  font-size: 18px;
-  opacity: 0.6;
-}
-
-.dark-mode .sidebar-tab-icon i {
-  opacity: 0.7;
-}
-
-.sidebar-tab-favicon {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
-
-.sidebar-tab-title {
-  flex: 1;
-  font-size: 13px;
-  line-height: 1.4;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-}
-
-.sidebar-tab-item.active .sidebar-tab-title {
-  font-weight: 500;
-}
+/* Tab rendering moved to tabBar.js - styles now in tabBar.css under #sidebar .tab-item */
