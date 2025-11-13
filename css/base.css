@@ -30,7 +30,6 @@ button {
 }
 body,
 html {
-  background-color: #fff;
   color: #000;
   height: 100%;
   overflow: hidden;
@@ -38,7 +37,6 @@ html {
 }
 
 body.dark-mode {
-  background-color: rgb(33, 37, 43);
   color: lightgrey;
 }
 

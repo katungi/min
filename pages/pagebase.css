@@ -6,7 +6,7 @@ html {
   margin: 0;
   box-sizing: border-box;
   font-family: ".SFNSText-Regular", "Helvetica Neue", "Arial", sans-serif;
-  background-color: #eee;
+  background-color: transparent;
 }
 /* TODO figure out why the default focus color in Electron is orange */
 *:focus {
@@ -17,7 +17,7 @@ html {
 }
 
 body.dark-mode {
-  background-color: rgb(33, 37, 43);
+  background-color: transparent;
   color: lightgrey;
 }
 

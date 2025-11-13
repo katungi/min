@@ -9,9 +9,9 @@ const colorExtractorContext = colorExtractorCanvas.getContext('2d')
 const textColorNN = require('ext/textColor/textColor.js')
 
 const defaultColors = {
-  private: ['rgb(58, 44, 99)', 'white'],
-  lightMode: ['rgb(255, 255, 255)', 'black'],
-  darkMode: ['rgb(33, 37, 43)', 'white']
+  private: ['rgba(58, 44, 99, 0.7)', 'white'],
+  lightMode: ['rgba(255, 255, 255, 0.7)', 'black'],
+  darkMode: ['rgba(33, 37, 43, 0.7)', 'white']
 }
 
 function getHours () {
@@ -101,7 +101,7 @@ function getColorFromString (str) {
 }
 
 function getRGBString (c) {
-  return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'
+  return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.7)'
 }
 
 function getTextColor (bgColor) {

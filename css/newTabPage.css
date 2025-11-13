@@ -5,6 +5,9 @@
     opacity: 1;
     transition: 0.15s opacity;
     overflow: hidden;
+    background: transparent;
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
 }
 
 body:not(.is-ntp) #ntp-content {
@@ -26,8 +29,8 @@ body:not(.is-ntp) #ntp-content {
 }
 
 #ntp-background-controls button {
-    background: white;
-    border: 1px #aaa solid;
+    background: rgba(135, 64, 64, 0.85);
+    border: 1px rgba(170, 170, 170, 0.8) solid;
     color: #444;
     font-size: 1.15em;
     width: 2em;
@@ -36,12 +39,16 @@ body:not(.is-ntp) #ntp-content {
     border-radius: 50%;
     opacity: 0.7;
     transition: 0.15s;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 .dark-mode #ntp-background-controls button {
-    background: rgb(33, 37, 43);
-    border-color: #aaa;
+    background: transparent;
+    border-color: rgba(170, 170, 170, 0.8);
     color: white;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 #ntp-background-controls:hover button {

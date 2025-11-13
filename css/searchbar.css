@@ -4,13 +4,15 @@
   top: calc(var(--control-space-top) + 36px);
   left: 0;
   width: 100%;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.85);
   color: #000;
   padding-left: var(--control-space-left);
   padding-right: calc(82px + var(--control-space-right));
   -webkit-user-select: none;
   max-height: calc(100% - 125px);
   overflow-y: auto;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 body:not(.is-ntp) #searchbar,
